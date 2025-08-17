@@ -1,10 +1,10 @@
 
 package com.incidentbuddy.incident_management.payloads;
 
-import com.incidentbuddy.incident_management.models.Incident;
+import java.sql.Date;
+
 import lombok.Data;
 
-import java.sql.Date;
 @Data
 public class CommentDto {
     private Integer id;

@@ -2,7 +2,7 @@ package com.incidentbuddy.incident_management.services;
 
 import java.util.List;
 
-import com.incidentbuddy.incident_management.models.Department;
+import com.incidentbuddy.incident_management.models.enums.Department;
 import com.incidentbuddy.incident_management.payloads.TeamDto;
 
 public interface TeamService {
