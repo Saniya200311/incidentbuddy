@@ -50,20 +50,25 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void deleteUser(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteUser'");
+        try {
+            userRepo.deleteById(id);
+        } catch (Exception e) {
+            throw new ResourceNotFoundException("User", "id", id.toString());
+        }
     }
 
     @Override
     public UserDto getUserByEmail(String email) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUserByEmail'");
+        return userRepo.findByEmail(email)
+                .map(user -> modelMapper.map(user, UserDto.class))
+                .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
     }
 
     @Override
     public UserDto getUserById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUserById'");
+        return userRepo.findById(id)
+                .map(user -> modelMapper.map(user, UserDto.class))
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", id.toString()));
     }
 
     @Override
@@ -76,8 +81,14 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public TeamDto getTeamByUserId(Integer userId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getTeamByUserId'");
+        User user = userRepo.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", userId.toString()));
+
+        if (user.getTeam() == null) {
+            throw new ResourceNotFoundException("Team", "user id", userId.toString());
+        }
+
+        return modelMapper.map(user.getTeam(), TeamDto.class);
     }
 
 }
