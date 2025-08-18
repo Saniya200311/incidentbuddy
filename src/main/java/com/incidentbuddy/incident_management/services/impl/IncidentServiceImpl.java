@@ -14,7 +14,6 @@ import com.incidentbuddy.incident_management.models.enums.IncidentStatus;
 import com.incidentbuddy.incident_management.models.enums.Priority;
 import com.incidentbuddy.incident_management.payloads.IncidentDto;
 import com.incidentbuddy.incident_management.repositories.IncidentRepo;
-import com.incidentbuddy.incident_management.repositories.TeamRepo;
 import com.incidentbuddy.incident_management.repositories.UserRepo;
 import com.incidentbuddy.incident_management.services.IncidentService;
 
@@ -29,9 +28,6 @@ public class IncidentServiceImpl implements IncidentService {
 
     @Autowired
     private ModelMapper modelMapper;
-
-    @Autowired
-    private TeamRepo teamRepo;
 
     @Override
     public void createIncident(IncidentDto incidentDto, String email) {
