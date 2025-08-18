@@ -1,4 +1,3 @@
-
 package com.incidentbuddy.incident_management.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,20 +15,32 @@ public class AddUserController {
     private AddUserService addUserService;
 
     @PostMapping
-    public ResponseEntity<Void> addUser(@RequestBody UserDto userDto) {
-        addUserService.addUser(userDto);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<?> addUser(@RequestBody UserDto userDto) {
+        try {
+            addUserService.addUser(userDto);
+            return ResponseEntity.ok().build();
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     @DeleteMapping("/{userId}")
-    public ResponseEntity<Void> deleteUser(@PathVariable String userId) {
-        addUserService.deleteUser(userId);
-        return ResponseEntity.ok().build();
+    public ResponseEntity<?> deleteUser(@PathVariable String userId) {
+        try {
+            addUserService.deleteUser(userId);
+            return ResponseEntity.ok().build();
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     @PutMapping("/{userId}")
-    public ResponseEntity<UserDto> updateUser(@RequestBody UserDto userDto, @PathVariable String userId) {
-        UserDto updatedUser = addUserService.updateUser(userDto, userId);
-        return ResponseEntity.ok(updatedUser);
-        }    
+    public ResponseEntity<?> updateUser(@RequestBody UserDto userDto, @PathVariable String userId) {
+        try {
+            UserDto updatedUser = addUserService.updateUser(userDto, userId);
+            return ResponseEntity.ok(updatedUser);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
+}
