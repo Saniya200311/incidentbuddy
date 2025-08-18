@@ -14,5 +14,12 @@ public interface UserRepo extends JpaRepository<User, Integer> {
 
     List<User> findAllByTeamId(Integer teamId);
 
-    // Optional<User> findById(Integer id);
+    Optional<User> findById(Integer id);
+    Optional<User> findByUsername(String username);
+
+
+
+    
+
+
 }
