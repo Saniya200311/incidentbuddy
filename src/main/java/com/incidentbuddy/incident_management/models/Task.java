@@ -1,18 +1,10 @@
 package com.incidentbuddy.incident_management.models;
 
-import java.sql.Date;
+import java.util.Date; // Use java.util.Date
 import java.util.List;
 
 import com.incidentbuddy.incident_management.models.enums.TaskStatus;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -28,16 +20,16 @@ public class Task {
     private Incident incident;
 
     @ManyToOne
-    @JoinColumn(name = "assignee_id")
-    private User assignee;
+    @JoinColumn(name = "assigned_to_user_id")
+    private User assignedTo; // Corrected name
 
     private String description;
 
     private TaskStatus status;
 
-    private Date createdDate;
+    private Date createdAt; // Corrected name and type
 
-    private Date dueDate;
+    private Date dueDate; // Corrected type
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<FollowUp> followUps;
