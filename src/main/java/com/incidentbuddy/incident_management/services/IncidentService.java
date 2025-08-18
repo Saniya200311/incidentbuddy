@@ -10,7 +10,7 @@ import com.incidentbuddy.incident_management.payloads.IncidentDto;
 
 public interface IncidentService {
 
-    public void createIncident(IncidentDto incidentDto);
+    public void createIncident(IncidentDto incidentDto, String email);
 
     public IncidentDto getIncidentById(Integer incidentId);
 
@@ -36,6 +36,6 @@ public interface IncidentService {
 
     public List<IncidentDto> getIncidentsByKeyword(String keyword);
 
-    public void addIncidentComment(Integer incidentId, String comment);
+    public void addIncidentComment(Integer incidentId, String comment, String email);
 
 }
