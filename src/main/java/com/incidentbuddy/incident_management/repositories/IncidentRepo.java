@@ -15,5 +15,5 @@ public interface IncidentRepo extends JpaRepository<Incident, Integer> {
 
     Optional<List<Incident>> findByPriority(Priority priority);
 
-    Optional<List<Incident>> findByIncidentStatus(IncidentStatus status);
+    Optional<List<Incident>> findByStatus(IncidentStatus status);
 }
