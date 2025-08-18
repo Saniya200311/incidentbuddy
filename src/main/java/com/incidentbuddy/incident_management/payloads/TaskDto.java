@@ -1,21 +1,21 @@
-
 package com.incidentbuddy.incident_management.payloads;
 
-import com.incidentbuddy.incident_management.models.Incident;
 import com.incidentbuddy.incident_management.models.enums.TaskStatus;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import java.sql.Date;
+import java.util.Date;
 
-import lombok.Data;
-
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
 public class TaskDto {
+
     private Integer id;
-    private Incident incident;
-    private Integer assigneeId;
     private String description;
     private TaskStatus status;
-    private Date createdDate;
-    private Date dueDate;
-
+    private UserDto assignedTo;
+    private Date createdAt;
+    private String dueDate;
 }
