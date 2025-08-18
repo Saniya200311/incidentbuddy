@@ -41,7 +41,7 @@ public class TaskServiceImpl implements TaskService {
                 .orElseThrow(() -> new ResourceNotFoundException("User", "email", taskDto.getAssignedTo().getEmail()));
         Task task = modelMapper.map(taskDto, Task.class);
         task.setIncident(incident);
-        task.setAssignedTo(assignedTo);
+        task.setAssignee(assignedTo);
         task.setCreatedAt(new Date());
         taskRepo.save(task);
     }
@@ -54,7 +54,7 @@ public class TaskServiceImpl implements TaskService {
                 .orElseThrow(() -> new ResourceNotFoundException("User", "email", taskDto.getAssignedTo().getEmail()));
         task.setDescription(taskDto.getDescription());
         task.setStatus(taskDto.getStatus());
-        task.setAssignedTo(assignedTo);
+        task.setAssignee(assignedTo);
         if (taskDto.getDueDate() != null) {
             try {
                 Date dueDate = new SimpleDateFormat("yyyy-MM-dd").parse(taskDto.getDueDate());
@@ -100,7 +100,7 @@ public class TaskServiceImpl implements TaskService {
     public List<TaskDto> getTasksByAssignee(String assigneeEmail) {
         User user = userRepo.findByEmail(assigneeEmail)
                 .orElseThrow(() -> new ResourceNotFoundException("User", "email", assigneeEmail));
-        List<Task> tasks = taskRepo.findByAssignedTo(user);
+        List<Task> tasks = taskRepo.findByAssignee(user);
         return tasks.stream()
                 .map(task -> modelMapper.map(task, TaskDto.class))
                 .collect(Collectors.toList());
