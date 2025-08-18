@@ -1,5 +1,4 @@
 
-
 package com.incidentbuddy.incident_management.controllers;
 
 import java.util.List;
@@ -23,8 +22,7 @@ public class TeamController {
     public ResponseEntity<Void> createTeam(@RequestBody TeamDto teamDto) {
         teamService.createTeam(teamDto);
         return ResponseEntity.ok().build();
-        }
-    
+    }
 
     @GetMapping("/{teamId}")
     public ResponseEntity<TeamDto> getTeamById(@PathVariable Integer teamId) {
