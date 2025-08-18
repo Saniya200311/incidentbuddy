@@ -14,6 +14,5 @@ public interface TeamRepo extends JpaRepository<Team, Integer> {
 
     Optional<List<Team>> findByDepartment(Department department);
 
-    // List<Team> findAll();
 
 }

@@ -12,6 +12,5 @@ public class FollowUpDto {
     private Integer taskId;
     private CommentDto comment;
 
-    // Getters and setters
-    // ... (implement as above)
+    
 }

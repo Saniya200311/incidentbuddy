@@ -23,6 +23,5 @@ public class IncidentDto {
     private Integer managerId;
     private List<String> attachments;
 
-    // Getters and setters
-    // ... (implement as above)
+
 }
