@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface TeamRepo extends JpaRepository<Team, Integer> {
 
-    Optional<Team> finaByTeamCode(String code);
+    Optional<Team> findByTeamCode(String code);
 
     Optional<List<Team>> findByDepartment(Department department);
 

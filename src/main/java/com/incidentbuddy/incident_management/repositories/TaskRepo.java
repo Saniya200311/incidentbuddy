@@ -17,5 +17,5 @@ public interface TaskRepo extends JpaRepository<Task, Integer> {
 
     Optional<List<Incident>> findByIncident(Incident incident);
 
-    Optional<List<Task>> findByTaskStatus(TaskStatus status);
+    Optional<List<Task>> findByStatus(TaskStatus status);
 }
