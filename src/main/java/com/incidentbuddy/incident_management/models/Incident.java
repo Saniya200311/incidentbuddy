@@ -1,6 +1,7 @@
 package com.incidentbuddy.incident_management.models;
 
 import java.sql.Date;
+import java.util.ArrayList;
 import java.util.List;
 
 import com.incidentbuddy.incident_management.models.enums.Category;
@@ -50,12 +51,12 @@ public class Incident {
     @JoinColumn(name = "manager_id")
     private User manager;
 
-    private List<String> attachments;
+    private List<String> attachments = new ArrayList<>();
 
     @OneToMany(mappedBy = "incident", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Comment> comments;
+    private List<Comment> comments = new ArrayList<>();
 
     @OneToMany(mappedBy = "incident", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<Task> tasks;
+    private List<Task> tasks = new ArrayList<>();
 
 }
