@@ -20,8 +20,8 @@ public class Task {
     private Incident incident;
 
     @ManyToOne
-    @JoinColumn(name = "assigned_to_user_id")
-    private User assignedTo; // Corrected name
+    @JoinColumn(name = "user_id")
+    private User assignee; // Corrected name
 
     private String description;
 

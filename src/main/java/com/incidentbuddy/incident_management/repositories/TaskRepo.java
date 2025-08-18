@@ -15,7 +15,7 @@ public interface TaskRepo extends JpaRepository<Task, Integer> {
     // Methods required by your service
     List<Task> findByIncidentId(Integer incidentId);
 
-    List<Task> findByAssignedTo(User user);
+    List<Task> findByAssignee(User user);
 
     List<Task> findByDescriptionContaining(String keyword);
 
