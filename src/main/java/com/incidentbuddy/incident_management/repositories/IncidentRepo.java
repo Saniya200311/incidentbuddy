@@ -1,6 +1,9 @@
 package com.incidentbuddy.incident_management.repositories;
 
 import com.incidentbuddy.incident_management.models.Incident;
+import com.incidentbuddy.incident_management.models.enums.IncidentStatus;
+import com.incidentbuddy.incident_management.models.enums.Priority;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
