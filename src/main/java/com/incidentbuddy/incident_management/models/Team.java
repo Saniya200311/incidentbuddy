@@ -35,4 +35,14 @@ public class Team {
 
     @OneToMany(mappedBy = "team", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<User> teamMembers;
+
+    private List<User> leads;
+
+    public List<User> getLeads() {
+        return leads;
+    }
+
+    public void setLeads(List<User> leads) {
+        this.leads = leads;
+    }
 }
