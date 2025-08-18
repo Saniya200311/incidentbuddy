@@ -1,4 +1,4 @@
-    package com.incidentbuddy.incident_management.controllers;
+package com.incidentbuddy.incident_management.controllers;
 
 import java.util.List;
 
