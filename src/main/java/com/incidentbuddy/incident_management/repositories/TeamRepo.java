@@ -13,7 +13,7 @@ import com.incidentbuddy.incident_management.models.enums.Department;
 @Repository
 public interface TeamRepo extends JpaRepository<Team, Integer> {
 
-    Optional<Team> finaByTeamCode(String code);
+    Optional<Team> findByTeamCode(String code);
 
     Optional<List<Team>> findByDepartment(Department department);
 
