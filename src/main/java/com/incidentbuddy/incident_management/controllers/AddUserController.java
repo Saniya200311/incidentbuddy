@@ -14,7 +14,7 @@ public class AddUserController {
     @Autowired
     private AddUserService addUserService;
 
-    @PostMapping
+    @PostMapping("/add")
     public ResponseEntity<?> addUser(@RequestBody UserDto userDto) {
         try {
             addUserService.addUser(userDto);
