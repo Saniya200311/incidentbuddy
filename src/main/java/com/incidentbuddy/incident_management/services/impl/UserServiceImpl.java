@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import com.incidentbuddy.incident_management.exceptions.ResourceNotFoundException;
 import com.incidentbuddy.incident_management.models.User;
@@ -12,6 +13,7 @@ import com.incidentbuddy.incident_management.payloads.UserDto;
 import com.incidentbuddy.incident_management.repositories.UserRepo;
 import com.incidentbuddy.incident_management.services.UserService;
 
+@Service
 public class UserServiceImpl implements UserService {
 
     @Autowired
@@ -23,9 +25,17 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDto getUser(Integer id) {
 
-        return modelMapper.map(userRepo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("UserDto", "user id", Integer.toString(id))),
-                UserDto.class);
+        // return modelMapper.map(userRepo.findById(id)
+        // .orElseThrow(() -> new ResourceNotFoundException("UserDto", "user id",
+        // Integer.toString(id))),
+        // UserDto.class);
+
+        User user = userRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "id", id.toString()));
+
+        UserDto userDto = modelMapper.map(user, UserDto.class);
+
+        return userDto;
     }
 
     @Override

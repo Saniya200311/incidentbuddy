@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Optional;
 
 public interface IncidentRepo extends JpaRepository<Incident, Integer> {
-    Optional<Incident> findById(Integer id);
-    List<Incident> findAll();
+
+    Optional<List<Incident>> findByPriority(Priority priority);
+
+    Optional<List<Incident>> findByIncidentStatus(IncidentStatus status);
 }
