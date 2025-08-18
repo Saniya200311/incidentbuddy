@@ -2,7 +2,7 @@ package com.incidentbuddy.incident_management.services;
 
 import java.util.List;
 
-import com.incidentbuddy.incident_management.models.TaskStatus;
+import com.incidentbuddy.incident_management.models.enums.TaskStatus;
 import com.incidentbuddy.incident_management.payloads.IncidentDto;
 import com.incidentbuddy.incident_management.payloads.TaskDto;
 
