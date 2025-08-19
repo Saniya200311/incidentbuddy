@@ -27,6 +27,12 @@ public class S3Config {
         @Value("${s3.endpoint}")
         private String endpoint;
 
+       /**
+        * The function creates and configures an S3Client object for interacting with an Amazon S3
+        * service.
+        * 
+        * @return An S3Client object is being returned.
+        */
         @Bean
         public S3Client s3Client() {
                 return S3Client.builder()

@@ -34,6 +34,14 @@ public class IncidentController {
     @Autowired
     private IncidentService incidentService;
 
+    /**
+     * // This method in the `IncidentController` class is responsible for creating
+     * a new incident. Here's a breakdown of what it does:
+     * 
+     * @param email
+     * @param dto
+     * @return
+     */
     @PostMapping("/")
     @PreAuthorize("hasRole('REPORTER')")
     public ResponseEntity<String> createIncident(@RequestParam String email, @ModelAttribute IncidentRequestDto dto) {
@@ -46,6 +54,11 @@ public class IncidentController {
         }
     }
 
+    /**
+     * 
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     public ResponseEntity<IncidentDto> getIncidentById(@PathVariable Integer id) {
         try {
