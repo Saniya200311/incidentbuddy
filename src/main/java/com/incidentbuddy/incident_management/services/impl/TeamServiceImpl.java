@@ -8,13 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.incidentbuddy.incident_management.exceptions.ResourceNotFoundException;
-import com.incidentbuddy.incident_management.models.Subtasks;
 import com.incidentbuddy.incident_management.models.Team;
 import com.incidentbuddy.incident_management.models.User;
 import com.incidentbuddy.incident_management.models.enums.Department;
-import com.incidentbuddy.incident_management.payloads.SubtasksDto;
 import com.incidentbuddy.incident_management.payloads.TeamDto;
-import com.incidentbuddy.incident_management.repositories.SubtasksRepo;
 import com.incidentbuddy.incident_management.repositories.TeamRepo;
 import com.incidentbuddy.incident_management.repositories.UserRepo;
 import com.incidentbuddy.incident_management.services.TeamService;
@@ -116,33 +113,4 @@ public class TeamServiceImpl implements TeamService {
                 .map(team -> modelMapper.map(team, TeamDto.class))
                 .collect(Collectors.toList());
     }
-
-    @Autowired
-private SubtasksRepo subtasksRepo;
-
-public List<SubtasksDto> getAllSubtasksForTeam(Integer teamId) {
-    Team team = teamRepo.findById(teamId)
-            .orElseThrow(() -> new ResourceNotFoundException("Team", "team id", teamId.toString()));
-    List<Subtasks> subtasks = subtasksRepo.findByTask_Team(team);
-    return subtasks.stream()
-            .map(subtask -> modelMapper.map(subtask, SubtasksDto.class))
-            .collect(Collectors.toList());
-}
-
-public List<SubtasksDto> getCompletedSubtasksForTeam(Integer teamId) {
-    Team team = teamRepo.findById(teamId)
-            .orElseThrow(() -> new ResourceNotFoundException("Team", "team id", teamId.toString()));
-    List<Subtasks> subtasks = subtasksRepo.findByTask_TeamAndDone(team, true);
-    return subtasks.stream()
-            .map(subtask -> modelMapper.map(subtask, SubtasksDto.class))
-            .collect(Collectors.toList());
-}
-
-public Integer countCompletedSubtasksForTeam(Integer teamId) {
-    Team team = teamRepo.findById(teamId)
-            .orElseThrow(() -> new ResourceNotFoundException("Team", "team id", teamId.toString()));
-    List<Subtasks> completed = subtasksRepo.findByTask_TeamAndDone(team, true);
-    return completed.size();
-}
-
 }

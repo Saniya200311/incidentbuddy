@@ -3,12 +3,14 @@ package com.incidentbuddy.incident_management.services.impl;
 
 import com.incidentbuddy.incident_management.exceptions.ResourceNotFoundException;
 import com.incidentbuddy.incident_management.models.Incident;
+import com.incidentbuddy.incident_management.models.Subtasks;
 import com.incidentbuddy.incident_management.models.Task;
 import com.incidentbuddy.incident_management.models.User;
 import com.incidentbuddy.incident_management.models.enums.TaskStatus;
 import com.incidentbuddy.incident_management.payloads.SubtasksDto;
 import com.incidentbuddy.incident_management.payloads.TaskDto;
 import com.incidentbuddy.incident_management.repositories.IncidentRepo;
+import com.incidentbuddy.incident_management.repositories.SubtasksRepo;
 import com.incidentbuddy.incident_management.repositories.TaskRepo;
 import com.incidentbuddy.incident_management.repositories.UserRepo;
 import com.incidentbuddy.incident_management.services.TaskService;
@@ -27,10 +29,16 @@ public class TaskServiceImpl implements TaskService {
 
     @Autowired
     private TaskRepo taskRepo;
+
     @Autowired
     private IncidentRepo incidentRepo;
+
     @Autowired
     private UserRepo userRepo;
+
+    @Autowired
+    private SubtasksRepo subtasksRepo;
+
     @Autowired
     private ModelMapper modelMapper;
 
@@ -79,6 +87,72 @@ public class TaskServiceImpl implements TaskService {
         Task task = taskRepo.findById(taskId)
                 .orElseThrow(() -> new ResourceNotFoundException("Task", "id", taskId.toString()));
         return modelMapper.map(task, TaskDto.class);
+    }
+
+    @Override
+    public void createSubtask(Integer taskId, SubtasksDto subtasksDto) {
+        Task task = taskRepo.findById(taskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Task", "id", taskId.toString()));
+        Subtasks subtask = modelMapper.map(subtasksDto, Subtasks.class);
+        subtask.setTask(task);
+        subtask.setCreatedAt(new Date());
+        subtasksRepo.save(subtask);
+    }
+
+    @Override
+    public void updateSubtask(Integer subtaskId, SubtasksDto dto) {
+        Subtasks subtask = subtasksRepo.findById(subtaskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Subtask", "id", subtaskId.toString()));
+        subtask.setTitle(dto.getTitle());
+        subtask.setDescription(dto.getDescription());
+        subtask.setUpdatedAt(new Date());
+        subtask.setDone(dto.getDone());
+        subtasksRepo.save(subtask);
+    }
+
+    @Override
+    public void deleteSubtask(Integer subtaskId) {
+        Subtasks subtask = subtasksRepo.findById(subtaskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Subtask", "id", subtaskId.toString()));
+        subtasksRepo.delete(subtask);
+    }
+
+    @Override
+    public List<SubtasksDto> getAllSubtasks(Integer taskId) {
+        Task task = taskRepo.findById(taskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Task", "id", taskId.toString()));
+        List<Subtasks> subtasks = task.getSubtasks();
+        return subtasks.stream()
+                .map(subtask -> modelMapper.map(subtask, SubtasksDto.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<SubtasksDto> getAllSubtasksDone(Integer taskId) {
+        Task task = taskRepo.findById(taskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Task", "id", taskId.toString()));
+        List<Subtasks> doneSubtasks = task.getSubtasks().stream()
+                .filter(Subtasks::getDone)
+                .collect(Collectors.toList());
+        return doneSubtasks.stream()
+                .map(subtask -> modelMapper.map(subtask, SubtasksDto.class))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Integer getAllSubtasksCompleted(Integer taskId) {
+        Task task = taskRepo.findById(taskId)
+                .orElseThrow(() -> new ResourceNotFoundException("Task", "id", taskId.toString()));
+        return (int) task.getSubtasks().stream()
+                .filter(Subtasks::getDone)
+                .count();
+    }
+
+    @Override
+    public SubtasksDto getSubtaskById(Integer id) {
+        Subtasks subtask = subtasksRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Subtask", "id", id.toString()));
+        return modelMapper.map(subtask, SubtasksDto.class);
     }
 
     @Override
@@ -136,47 +210,5 @@ public class TaskServiceImpl implements TaskService {
         } catch (ParseException e) {
             throw new IllegalArgumentException("Invalid date format. Please use yyyy-MM-dd.", e);
         }
-    }
-
-    @Override
-    public void createSubtask(Integer taskId, SubtasksDto subtasksDto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'createSubtask'");
-    }
-
-    @Override
-    public void updateSubtask(Integer subtaskId, SubtasksDto dto) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'updateSubtask'");
-    }
-
-    @Override
-    public void deleteSubtask(Integer subtaskId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteSubtask'");
-    }
-
-    @Override
-    public List<SubtasksDto> getAllSubtasks(Integer taskId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasks'");
-    }
-
-    @Override
-    public List<SubtasksDto> getAllSubtasksDone(Integer taskId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasksDone'");
-    }
-
-    @Override
-    public Integer getAllSubtasksCompleted(Integer taskId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasksCompleted'");
-    }
-
-    @Override
-    public SubtasksDto getSubtaskById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSubtaskById'");
     }
 }
