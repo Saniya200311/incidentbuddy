@@ -102,6 +102,8 @@ public interface UserService {
      * @return
      */
     public TeamDto getTeamByUserId(Integer userId);
+
+    public Boolean isTeamLead(String email);
 }
 
 // done

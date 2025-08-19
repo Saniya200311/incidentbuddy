@@ -24,7 +24,8 @@ public class S3Config {
         @Value("${s3.region}")
         private String region;
 
-        @Value("${s3.endpoint}")
+        // Provide a sensible default so missing property won't fail bean creation
+        @Value("${s3.endpoint:https://s3.filebase.com}")
         private String endpoint;
 
        /**
@@ -34,7 +35,7 @@ public class S3Config {
         * @return An S3Client object is being returned.
         */
         @Bean
-        public S3Client s3Client() {
+        S3Client s3Client() {
                 return S3Client.builder()
                                 .region(Region.of(region))
                                 .credentialsProvider(StaticCredentialsProvider.create(
