@@ -1,5 +1,6 @@
 package com.incidentbuddy.incident_management.models;
 
+import java.util.ArrayList;
 import java.util.Date; // Use java.util.Date
 import java.util.List;
 
@@ -25,6 +26,9 @@ public class Task {
 
     private String description;
 
+    @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Subtasks> subtasks = new ArrayList<>(); // added a new field for subtasks, each tasks should have several subtasks to determine percentage of the task done
+
     private TaskStatus status;
 
     private Date createdAt; // Corrected name and type
@@ -32,5 +36,5 @@ public class Task {
     private Date dueDate; // Corrected type
 
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private List<FollowUp> followUps;
+    private List<FollowUp> followUps = new ArrayList<>();
 }

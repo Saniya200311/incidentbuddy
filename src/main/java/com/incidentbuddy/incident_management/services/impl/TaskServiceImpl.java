@@ -6,6 +6,7 @@ import com.incidentbuddy.incident_management.models.Incident;
 import com.incidentbuddy.incident_management.models.Task;
 import com.incidentbuddy.incident_management.models.User;
 import com.incidentbuddy.incident_management.models.enums.TaskStatus;
+import com.incidentbuddy.incident_management.payloads.SubtasksDto;
 import com.incidentbuddy.incident_management.payloads.TaskDto;
 import com.incidentbuddy.incident_management.repositories.IncidentRepo;
 import com.incidentbuddy.incident_management.repositories.TaskRepo;
@@ -135,5 +136,47 @@ public class TaskServiceImpl implements TaskService {
         } catch (ParseException e) {
             throw new IllegalArgumentException("Invalid date format. Please use yyyy-MM-dd.", e);
         }
+    }
+
+    @Override
+    public void createSubtask(Integer taskId, SubtasksDto subtasksDto) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'createSubtask'");
+    }
+
+    @Override
+    public void updateSubtask(Integer subtaskId, SubtasksDto dto) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateSubtask'");
+    }
+
+    @Override
+    public void deleteSubtask(Integer subtaskId) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deleteSubtask'");
+    }
+
+    @Override
+    public List<SubtasksDto> getAllSubtasks(Integer taskId) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasks'");
+    }
+
+    @Override
+    public List<SubtasksDto> getAllSubtasksDone(Integer taskId) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasksDone'");
+    }
+
+    @Override
+    public Integer getAllSubtasksCompleted(Integer taskId) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAllSubtasksCompleted'");
+    }
+
+    @Override
+    public SubtasksDto getSubtaskById(Integer id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getSubtaskById'");
     }
 }
