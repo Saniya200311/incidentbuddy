@@ -91,4 +91,14 @@ public class UserServiceImpl implements UserService {
         return modelMapper.map(user.getTeam(), TeamDto.class);
     }
 
+    @Override
+    public Boolean isTeamLead(String email) {
+        User user = userRepo.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException("User", "email", email));
+        if (user.getTeamLeading() != null) {
+            return true;
+        }
+        return false;
+    }
+
 }
