@@ -8,6 +8,7 @@ import lombok.Data;
 
 import java.sql.Date;
 import java.util.List;
+
 @Data
 public class IncidentDto {
     private Integer id;
@@ -22,6 +23,5 @@ public class IncidentDto {
     private Integer assignedToTeamId;
     private Integer managerId;
     private List<String> attachments;
-
 
 }

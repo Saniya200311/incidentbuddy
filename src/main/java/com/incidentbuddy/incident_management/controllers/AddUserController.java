@@ -2,12 +2,14 @@ package com.incidentbuddy.incident_management.controllers;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.incidentbuddy.incident_management.payloads.UserDto;
 import com.incidentbuddy.incident_management.services.AddUserService;
 
 @RestController
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/users")
 public class AddUserController {
 
@@ -15,6 +17,7 @@ public class AddUserController {
     private AddUserService addUserService;
 
     @PostMapping("/add")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> addUser(@RequestBody UserDto userDto) {
         try {
             addUserService.addUser(userDto);
@@ -25,6 +28,7 @@ public class AddUserController {
     }
 
     @DeleteMapping("/{userId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> deleteUser(@PathVariable String userId) {
         try {
             addUserService.deleteUser(userId);
@@ -35,6 +39,7 @@ public class AddUserController {
     }
 
     @PutMapping("/{userId}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<?> updateUser(@RequestBody UserDto userDto, @PathVariable String userId) {
         try {
             UserDto updatedUser = addUserService.updateUser(userDto, userId);

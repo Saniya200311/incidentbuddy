@@ -1,6 +1,6 @@
 package com.incidentbuddy.incident_management.models;
 
-import java.util.Date;
+import java.sql.Date;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +11,8 @@ import lombok.Data;
 
 /**
  * The `Subtasks` class represents subtasks with properties such as id, title,
- * description, createdAt, updatedAt, task association, and done status.
+ * description, createdAt,
+ * updatedAt, task association, and done status.
  */
 @Entity
 @Data
