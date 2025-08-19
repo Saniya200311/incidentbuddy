@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.incidentbuddy.incident_management.models.enums.Department;
@@ -12,6 +13,7 @@ import com.incidentbuddy.incident_management.payloads.TeamDto;
 import com.incidentbuddy.incident_management.services.TeamService;
 
 @RestController
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/api/teams")
 public class TeamController {
 
@@ -19,6 +21,7 @@ public class TeamController {
     private TeamService teamService;
 
     @PostMapping
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> createTeam(@RequestBody TeamDto teamDto) {
         try {
             teamService.createTeam(teamDto);
@@ -39,6 +42,7 @@ public class TeamController {
     }
 
     @PutMapping("/{teamId}")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> updateTeam(@RequestBody TeamDto teamDto, @PathVariable Integer teamId) {
         try {
             TeamDto updatedTeam = teamService.updateTeam(teamDto, teamId);
@@ -49,6 +53,7 @@ public class TeamController {
     }
 
     @DeleteMapping("/{teamId}")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> deleteTeam(@PathVariable Integer teamId) {
         try {
             teamService.deleteTeam(teamId);
@@ -59,6 +64,7 @@ public class TeamController {
     }
 
     @PostMapping("/{teamId}/members")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> addTeamMember(@PathVariable Integer teamId, @RequestParam String userEmail) {
         try {
             teamService.addTeamMember(teamId, userEmail);
@@ -69,6 +75,7 @@ public class TeamController {
     }
 
     @DeleteMapping("/{teamId}/members")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> removeTeamMember(@PathVariable Integer teamId, @RequestParam String userEmail) {
         try {
             teamService.removeTeamMember(teamId, userEmail);
@@ -79,6 +86,7 @@ public class TeamController {
     }
 
     @PostMapping("/{teamId}/leads")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> addTeamLead(@PathVariable Integer teamId, @RequestParam String userEmail) {
         try {
             teamService.addTeamLead(teamId, userEmail);
@@ -89,6 +97,7 @@ public class TeamController {
     }
 
     @DeleteMapping("/{teamId}/leads")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<?> removeTeamLead(@PathVariable Integer teamId, @RequestParam String userEmail) {
         try {
             teamService.removeTeamLead(teamId, userEmail);
@@ -99,6 +108,7 @@ public class TeamController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<?> getAllTeams() {
         try {
             List<TeamDto> teams = teamService.getAllTeams();
@@ -109,6 +119,7 @@ public class TeamController {
     }
 
     @GetMapping("/department/{department}")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<?> getTeamByDepartment(@PathVariable Department department) {
         try {
             List<TeamDto> teams = teamService.getTeamByDepartment(department);

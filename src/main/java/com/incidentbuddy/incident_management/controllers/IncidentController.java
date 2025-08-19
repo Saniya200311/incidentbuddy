@@ -6,6 +6,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -25,6 +27,7 @@ import com.incidentbuddy.incident_management.payloads.IncidentRequestDto;
 import com.incidentbuddy.incident_management.services.IncidentService;
 
 @RestController
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RequestMapping("/incident")
 public class IncidentController {
 
@@ -32,6 +35,7 @@ public class IncidentController {
     private IncidentService incidentService;
 
     @PostMapping("/")
+    @PreAuthorize("hasRole('REPORTER')")
     public ResponseEntity<String> createIncident(@RequestParam String email, @ModelAttribute IncidentRequestDto dto) {
         try {
             incidentService.createIncident(dto, email);
@@ -53,6 +57,7 @@ public class IncidentController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('REPORTER','MANAGER')")
     public ResponseEntity<String> updateIncident(@PathVariable Integer id, @RequestBody IncidentRequestDto dto) {
         try {
             incidentService.updateIncident(id, dto);
@@ -64,6 +69,7 @@ public class IncidentController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('MANAGER')")
     public ResponseEntity<String> deleteIncident(@PathVariable Integer id) {
         try {
             incidentService.deleteIncident(id);
@@ -74,6 +80,7 @@ public class IncidentController {
     }
 
     @GetMapping("/")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getAllIncidents() {
         try {
 
@@ -86,6 +93,7 @@ public class IncidentController {
 
     // Filter by status: /incident/status?status=NEW
     @GetMapping("/status")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByStatus(@RequestParam IncidentStatus status) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByStatus(status), HttpStatus.OK);
@@ -106,6 +114,7 @@ public class IncidentController {
 
     // By reporter id: /incident/reporter/{reporterId}
     @GetMapping("/reporter/{reporterId}")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByReporter(@PathVariable Integer reporterId) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByReporter(reporterId), HttpStatus.OK);
@@ -116,6 +125,7 @@ public class IncidentController {
 
     // By priority: /incident/priority?priority=HIGH
     @GetMapping("/priority")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByPriority(@RequestParam Priority priority) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByPriority(priority), HttpStatus.OK);
@@ -126,6 +136,7 @@ public class IncidentController {
 
     // By category: /incident/category?category=NETWORK
     @GetMapping("/category")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByCategory(@RequestParam Category category) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByCategory(category), HttpStatus.OK);
@@ -136,6 +147,7 @@ public class IncidentController {
 
     // By team id: /incident/team/{teamId}
     @GetMapping("/team/{teamId}")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByTeam(@PathVariable Integer teamId) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByTeam(teamId), HttpStatus.OK);
@@ -146,6 +158,7 @@ public class IncidentController {
 
     // By date range: /incident/daterange?start=2023-01-01&end=2023-01-31
     @GetMapping("/daterange")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> getIncidentsByDateRange(@RequestParam String start,
             @RequestParam String end) {
         try {
@@ -161,6 +174,7 @@ public class IncidentController {
 
     // Keyword search: /incident/search?keyword=database
     @GetMapping("/search")
+    @PreAuthorize("hasAnyRole('MANAGER','ADMIN')")
     public ResponseEntity<List<IncidentDto>> searchIncidentsByKeyword(@RequestParam String keyword) {
         try {
             return new ResponseEntity<>(incidentService.getIncidentsByKeyword(keyword), HttpStatus.OK);
