@@ -73,6 +73,7 @@ public class IncidentServiceImpl implements IncidentService {
                 // map request DTO to entity using ObjectMapper (convertValue)
                 Incident incident = objectMapper.convertValue(incidentDto, Incident.class);
                 incident.setDateReported(new Date(System.currentTimeMillis()));
+                incident.setStatus(IncidentStatus.NEW);
                 incident.setReporter(user);
                 // overwrite attachments with uploaded URLs
                 incident.setAttachments(attachments);
