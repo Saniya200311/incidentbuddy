@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -34,7 +35,15 @@ public class IncidentController {
     @Autowired
     private IncidentService incidentService;
 
-    @PostMapping("/")
+    /**
+     * // This method in the `IncidentController` class is responsible for creating
+     * a new incident. Here's a breakdown of what it does:
+     * 
+     * @param email
+     * @param dto
+     * @return
+     */
+    @PostMapping(value = "/upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @PreAuthorize("hasRole('REPORTER')")
     public ResponseEntity<String> createIncident(@RequestParam String email, @ModelAttribute IncidentRequestDto dto) {
         try {
@@ -46,6 +55,11 @@ public class IncidentController {
         }
     }
 
+    /**
+     * 
+     * @param id
+     * @return
+     */
     @GetMapping("/{id}")
     public ResponseEntity<IncidentDto> getIncidentById(@PathVariable Integer id) {
         try {

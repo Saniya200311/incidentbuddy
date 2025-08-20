@@ -16,15 +16,11 @@ public class TaskDto {
     private String description;
     private TaskStatus status;
 
-    
     private UserDto assignedTo;
 
-    
     private Date createdAt;
 
-    
     private String dueDate;
 
-   
     private Integer incidentId;
 }

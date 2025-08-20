@@ -73,4 +73,9 @@ public class UserController {
         }
     }
 
+    @GetMapping("/is-leading")
+    public ResponseEntity<Boolean> getIsLeading(@RequestParam String email) {
+        return new ResponseEntity<Boolean>(userService.isTeamLead(email), HttpStatus.OK);
+    }
+
 }
